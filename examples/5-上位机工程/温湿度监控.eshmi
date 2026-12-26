@@ -1,0 +1,191 @@
+{
+  "format": "ElectronStudio-HMI",
+  "version": 1,
+  "name": "温湿度监控",
+  "note": "串口上报 JSON：temp、humi、fan、led。未连接硬件时可选择对应的虚拟设备运行，画面会标注“模拟”。",
+  "width": 1100,
+  "height": 640,
+  "device": "dht",
+  "eol": "\n",
+  "items": [
+    {
+      "type": "text",
+      "x": 24,
+      "y": 14,
+      "w": 600,
+      "h": 36,
+      "props": {
+        "text": "温湿度监控",
+        "size": 18,
+        "bold": true,
+        "align": "left",
+        "color": ""
+      }
+    },
+    {
+      "type": "thermo",
+      "x": 24,
+      "y": 64,
+      "w": 120,
+      "h": 320,
+      "props": {
+        "title": "温度",
+        "var": "temp",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "°C",
+        "dec": 1,
+        "lo": 0,
+        "hi": 50,
+        "color": "#e5605a",
+        "alarm": true,
+        "alo": 5,
+        "ahi": 35
+      }
+    },
+    {
+      "type": "gauge",
+      "x": 170,
+      "y": 64,
+      "w": 250,
+      "h": 250,
+      "props": {
+        "title": "湿度",
+        "var": "humi",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "%RH",
+        "dec": 1,
+        "lo": 0.0,
+        "hi": 100.0,
+        "color": "#22d3ee",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 440,
+      "y": 64,
+      "w": 230,
+      "h": 100,
+      "props": {
+        "title": "温度",
+        "var": "temp",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "°C",
+        "dec": 2,
+        "color": "#e5605a",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 440,
+      "y": 180,
+      "w": 230,
+      "h": 100,
+      "props": {
+        "title": "湿度",
+        "var": "humi",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "%RH",
+        "dec": 1,
+        "color": "#22d3ee",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "switch",
+      "x": 700,
+      "y": 64,
+      "w": 170,
+      "h": 76,
+      "props": {
+        "title": "风扇",
+        "var": "fan",
+        "on": "FAN=1",
+        "off": "FAN=0",
+        "color": "#3fb768"
+      }
+    },
+    {
+      "type": "switch",
+      "x": 700,
+      "y": 156,
+      "w": 170,
+      "h": 76,
+      "props": {
+        "title": "照明",
+        "var": "led",
+        "on": "LED=1",
+        "off": "LED=0",
+        "color": "#e0a43a"
+      }
+    },
+    {
+      "type": "led",
+      "x": 900,
+      "y": 64,
+      "w": 110,
+      "h": 90,
+      "props": {
+        "title": "高温报警",
+        "var": "temp",
+        "op": ">",
+        "th": 30,
+        "color": "#e5605a",
+        "blink": true
+      }
+    },
+    {
+      "type": "table",
+      "x": 700,
+      "y": 250,
+      "w": 370,
+      "h": 134,
+      "props": {
+        "title": "当前数据",
+        "vars": "",
+        "dec": 3
+      }
+    },
+    {
+      "type": "line",
+      "x": 24,
+      "y": 404,
+      "w": 520,
+      "h": 216,
+      "props": {
+        "title": "温度趋势 (°C)",
+        "vars": "temp",
+        "span": 120,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    },
+    {
+      "type": "line",
+      "x": 556,
+      "y": 404,
+      "w": 520,
+      "h": 216,
+      "props": {
+        "title": "湿度趋势 (%RH)",
+        "vars": "humi",
+        "span": 120,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    }
+  ]
+}

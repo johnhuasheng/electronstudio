@@ -1,0 +1,200 @@
+{
+  "format": "ElectronStudio-HMI",
+  "version": 1,
+  "name": "直流电机控制",
+  "note": "串口上报 sp、pv、out、run。命令 SP、PWM、RUN、STOP。未连接硬件时可选择对应的虚拟设备运行，画面会标注“模拟”。",
+  "width": 1100,
+  "height": 640,
+  "device": "motor",
+  "eol": "\n",
+  "items": [
+    {
+      "type": "text",
+      "x": 24,
+      "y": 14,
+      "w": 600,
+      "h": 36,
+      "props": {
+        "text": "直流电机控制",
+        "size": 18,
+        "bold": true,
+        "align": "left",
+        "color": ""
+      }
+    },
+    {
+      "type": "gauge",
+      "x": 24,
+      "y": 64,
+      "w": 290,
+      "h": 290,
+      "props": {
+        "title": "转速",
+        "var": "pv",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "r/min",
+        "dec": 0,
+        "lo": 0,
+        "hi": 3000,
+        "color": "#3d8bf2",
+        "alarm": true,
+        "alo": -100,
+        "ahi": 2700
+      }
+    },
+    {
+      "type": "bar",
+      "x": 340,
+      "y": 64,
+      "w": 330,
+      "h": 80,
+      "props": {
+        "title": "PWM 占空比",
+        "var": "out",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "%",
+        "dec": 1,
+        "lo": 0.0,
+        "hi": 100.0,
+        "color": "#e0a43a",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 340,
+      "y": 160,
+      "w": 160,
+      "h": 90,
+      "props": {
+        "title": "设定转速",
+        "var": "sp",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "r/min",
+        "dec": 0,
+        "color": "#3d8bf2",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 510,
+      "y": 160,
+      "w": 160,
+      "h": 90,
+      "props": {
+        "title": "实际转速",
+        "var": "pv",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "r/min",
+        "dec": 0,
+        "color": "#3fb768",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "led",
+      "x": 340,
+      "y": 262,
+      "w": 100,
+      "h": 92,
+      "props": {
+        "title": "运行",
+        "var": "run",
+        "op": ">=",
+        "th": 1,
+        "color": "#3fb768",
+        "blink": false
+      }
+    },
+    {
+      "type": "slider",
+      "x": 700,
+      "y": 64,
+      "w": 370,
+      "h": 90,
+      "props": {
+        "title": "设定转速",
+        "lo": 0,
+        "hi": 2500,
+        "cmd": "SP={v:.0f}",
+        "step": 50,
+        "live": false,
+        "unit": "r/min",
+        "dec": 0,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "slider",
+      "x": 700,
+      "y": 166,
+      "w": 370,
+      "h": 90,
+      "props": {
+        "title": "开环占空比（直接给定 PWM）",
+        "lo": 0,
+        "hi": 100,
+        "cmd": "PWM={v:.0f}",
+        "step": 1,
+        "live": false,
+        "unit": "%",
+        "dec": 0,
+        "color": "#e0a43a"
+      }
+    },
+    {
+      "type": "button",
+      "x": 700,
+      "y": 276,
+      "w": 175,
+      "h": 70,
+      "props": {
+        "title": "启动",
+        "cmd": "RUN=1",
+        "rel": "",
+        "confirm": true,
+        "color": "#3fb768"
+      }
+    },
+    {
+      "type": "button",
+      "x": 895,
+      "y": 276,
+      "w": 175,
+      "h": 70,
+      "props": {
+        "title": "停止",
+        "cmd": "STOP",
+        "rel": "",
+        "confirm": false,
+        "color": "#e5605a"
+      }
+    },
+    {
+      "type": "line",
+      "x": 24,
+      "y": 374,
+      "w": 1050,
+      "h": 246,
+      "props": {
+        "title": "转速 (r/min)",
+        "vars": "sp, pv",
+        "span": 15,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    }
+  ]
+}

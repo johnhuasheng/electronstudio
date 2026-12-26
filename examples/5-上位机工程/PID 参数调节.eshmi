@@ -1,0 +1,199 @@
+{
+  "format": "ElectronStudio-HMI",
+  "version": 1,
+  "name": "PID 参数调节",
+  "note": "在线修改 KP、KI、KD，观察阶跃响应。需要指标分析和多组对比时，请使用“PID 调参助手”。未连接硬件时可选择对应的虚拟设备运行，画面会标注“模拟”。",
+  "width": 1100,
+  "height": 640,
+  "device": "motor",
+  "eol": "\n",
+  "items": [
+    {
+      "type": "text",
+      "x": 24,
+      "y": 14,
+      "w": 600,
+      "h": 36,
+      "props": {
+        "text": "PID 参数调节",
+        "size": 18,
+        "bold": true,
+        "align": "left",
+        "color": ""
+      }
+    },
+    {
+      "type": "line",
+      "x": 24,
+      "y": 64,
+      "w": 730,
+      "h": 340,
+      "props": {
+        "title": "设定值与实际值",
+        "vars": "sp, pv",
+        "span": 10,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    },
+    {
+      "type": "line",
+      "x": 24,
+      "y": 416,
+      "w": 730,
+      "h": 200,
+      "props": {
+        "title": "控制输出 (%)",
+        "vars": "out",
+        "span": 10,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    },
+    {
+      "type": "input",
+      "x": 780,
+      "y": 64,
+      "w": 290,
+      "h": 64,
+      "props": {
+        "title": "KP",
+        "lo": 0,
+        "hi": 10,
+        "cmd": "KP={v}",
+        "dec": 4,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "input",
+      "x": 780,
+      "y": 138,
+      "w": 290,
+      "h": 64,
+      "props": {
+        "title": "KI",
+        "lo": 0,
+        "hi": 50,
+        "cmd": "KI={v}",
+        "dec": 4,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "input",
+      "x": 780,
+      "y": 212,
+      "w": 290,
+      "h": 64,
+      "props": {
+        "title": "KD",
+        "lo": 0,
+        "hi": 10,
+        "cmd": "KD={v}",
+        "dec": 5,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "knob",
+      "x": 780,
+      "y": 290,
+      "w": 140,
+      "h": 150,
+      "props": {
+        "title": "设定值",
+        "lo": 0,
+        "hi": 2500,
+        "cmd": "SP={v:.0f}",
+        "step": 100,
+        "live": false,
+        "unit": "r/min",
+        "dec": 0,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "knob",
+      "x": 930,
+      "y": 290,
+      "w": 140,
+      "h": 150,
+      "props": {
+        "title": "输出限幅",
+        "lo": 10,
+        "hi": 100,
+        "cmd": "LIM={v:.0f}",
+        "step": 5,
+        "live": false,
+        "unit": "%",
+        "dec": 0,
+        "color": "#e0a43a"
+      }
+    },
+    {
+      "type": "num",
+      "x": 780,
+      "y": 454,
+      "w": 140,
+      "h": 76,
+      "props": {
+        "title": "实际值",
+        "var": "pv",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "",
+        "dec": 0,
+        "color": "#3fb768",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "led",
+      "x": 950,
+      "y": 450,
+      "w": 100,
+      "h": 84,
+      "props": {
+        "title": "运行",
+        "var": "run",
+        "op": ">=",
+        "th": 1,
+        "color": "#3fb768",
+        "blink": false
+      }
+    },
+    {
+      "type": "button",
+      "x": 780,
+      "y": 546,
+      "w": 140,
+      "h": 66,
+      "props": {
+        "title": "启动",
+        "cmd": "RUN=1",
+        "rel": "",
+        "confirm": true,
+        "color": "#3fb768"
+      }
+    },
+    {
+      "type": "button",
+      "x": 930,
+      "y": 546,
+      "w": 140,
+      "h": 66,
+      "props": {
+        "title": "停止",
+        "cmd": "STOP",
+        "rel": "",
+        "confirm": false,
+        "color": "#e5605a"
+      }
+    }
+  ]
+}

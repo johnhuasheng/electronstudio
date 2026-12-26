@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ElectronStudio 使用说明书</title><style>
+:root{--bg:#fff;--fg:#1f2630;--muted:#5d6875;--line:#dde2e8;--soft:#f4f6f8;--accent:#1f6fd6}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1e23;--fg:#d9dee5;--muted:#97a1ad;--line:#363c45;--soft:#24282f;--accent:#5b9ff5}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif}
+nav{position:fixed;inset:0 auto 0 0;width:270px;overflow:auto;padding:24px 18px;border-right:1px solid var(--line);background:var(--soft);font-size:14px;line-height:1.5}
+nav ul{list-style:none;margin:0;padding:0}nav ul ul{padding-left:16px}nav>div>ul>li>a{display:none}nav>div>ul>li>ul{padding-left:0}
+nav a{display:block;padding:4px 8px;color:var(--fg);text-decoration:none;border-radius:4px}nav a:hover{color:var(--accent)}
+main{max-width:880px;margin-left:270px;padding:40px 48px 96px}
+h1{font-size:30px;line-height:1.3;margin:0 0 8px}h2{font-size:23px;margin:56px 0 12px;padding-top:20px;border-top:1px solid var(--line)}h3{font-size:18px;margin:30px 0 8px}
+img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;margin:16px 0}
+table{border-collapse:collapse;margin:14px 0;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:6px 14px;text-align:left}th{background:var(--soft);font-weight:600}
+code{font-family:Consolas,"Cascadia Mono","DejaVu Sans Mono",monospace;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin:0;padding:24px 18px}}
+@media print{nav{display:none}main{margin:0;max-width:none}h2{break-after:avoid}img,table{break-inside:avoid}}
+</style></head>
+<body><nav><div class="toc">
+<ul>
+<li><a href="#electronstudio">ElectronStudio 使用说明书</a><ul>
+<li><a href="#1">1 安装与启动</a><ul>
+<li><a href="#11">1.1 使用源码包</a></li>
+<li><a href="#12-exe">1.2 打包为 EXE</a></li>
+<li><a href="#13">1.3 数据存放位置</a></li>
+</ul>
+</li>
+<li><a href="#2">2 界面</a><ul>
+<li><a href="#21">2.1 没有硬件时怎么用</a></li>
+</ul>
+</li>
+<li><a href="#3">3 串口调试助手</a><ul>
+<li><a href="#31">3.1 数据解析</a></li>
+</ul>
+</li>
+<li><a href="#4">4 虚拟示波器</a><ul>
+<li><a href="#41">4.1 数据来源</a></li>
+<li><a href="#42">4.2 操作</a></li>
+<li><a href="#43">4.3 测量可靠性</a></li>
+</ul>
+</li>
+<li><a href="#5-fft">5 FFT 频谱分析仪</a></li>
+<li><a href="#6">6 信号发生器</a></li>
+<li><a href="#7">7 逻辑分析仪</a></li>
+<li><a href="#8-modbus">8 网络调试助手与 Modbus 调试</a></li>
+<li><a href="#9">9 可视化上位机</a></li>
+<li><a href="#10-pid">10 PID 调参助手</a><ul>
+<li><a href="#101">10.1 仿真</a></li>
+<li><a href="#102">10.2 联机调参</a></li>
+</ul>
+</li>
+<li><a href="#11_1">11 传感器标定</a></li>
+<li><a href="#12-hx711">12 HX711 电子秤</a></li>
+<li><a href="#13_1">13 实验报告</a></li>
+<li><a href="#14">14 电路计算器</a></li>
+<li><a href="#15">15 辅助工具箱</a></li>
+<li><a href="#16-stm32">16 STM32 例程</a></li>
+<li><a href="#17">17 常见问题</a></li>
+<li><a href="#18">18 使用边界</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav><main><h1 id="electronstudio">ElectronStudio 使用说明书</h1>
+<p>版本 1.0.1　适用系统：Windows 10 / 11（64 位）</p>
+<p>本说明书中的截图均为软件模拟数据，在 Linux 虚拟显示环境中截取，Windows 上的窗口边框和字体会略有不同。</p>
+<h2 id="1">1 安装与启动</h2>
+<h3 id="11">1.1 使用源码包</h3>
+<ol>
+<li>安装 64 位 Python 3.10 或更高版本，安装时勾选 “Add python.exe to PATH”。推荐 3.12。</li>
+<li>把源码包解压到有写权限的目录，例如 <code>D:\ElectronStudio</code>。</li>
+<li>双击 <code>安装.bat</code>。脚本在程序目录内创建 <code>.venv</code> 虚拟环境并下载依赖，不会改动系统中其他 Python 环境。默认软件源不可用时会自动改用清华大学镜像。</li>
+<li>双击 <code>启动.bat</code>。以后启动不需要联网。</li>
+</ol>
+<p>移动或改名程序目录后，如果无法启动，请重新运行 <code>安装.bat</code>。</p>
+<h3 id="12-exe">1.2 打包为 EXE</h3>
+<p>双击 <code>打包EXE.bat</code>。脚本安装 PyInstaller，打包到 <code>dist\ElectronStudio\</code>，再自动启动一次程序，打开全部页面并导出 Word、PDF、Excel 作为自检，最后生成压缩包。打包后的程序可以复制到没有安装 Python 的电脑上使用，需要复制整个文件夹。</p>
+<h3 id="13">1.3 数据存放位置</h3>
+<p>设置、数据库、日志和工作区保存在 <code>%APPDATA%\ElectronStudio</code>，可从“帮助 → 打开数据目录”进入。在程序目录中新建空文件 <code>portable.txt</code> 后改为便携模式，数据保存在程序目录的 <code>userdata</code> 中。</p>
+<h2 id="2">2 界面</h2>
+<p><img alt="起始页" src="img/home.png" /></p>
+<ul>
+<li>左侧为模块导航，中间为多标签工作区，右侧为当前模块的参数面板，底部为连接状态、运行消息和 CPU、内存占用。</li>
+<li>面板可以拖动停靠、浮动或关闭。布局混乱时使用“视图 → 重置当前页面布局”。</li>
+<li>双击标签页可以把页面弹出为独立窗口，适合多显示器。</li>
+<li>“文件 → 保存工作区”保存已打开的页面、布局和参数，“打开工作区”可以恢复。退出时的状态会自动保存。</li>
+<li>“主题”按钮切换深色和浅色。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>快捷键</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1</td>
+<td>打开本说明书</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>启动或停止示波器采集</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>全屏</td>
+</tr>
+<tr>
+<td>Ctrl+1 … Ctrl+9</td>
+<td>切换模块</td>
+</tr>
+<tr>
+<td>Ctrl+B</td>
+<td>收起或展开导航栏</td>
+</tr>
+<tr>
+<td>Ctrl+`</td>
+<td>显示运行日志</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+S / Ctrl+Shift+O</td>
+<td>保存 / 打开工作区</td>
+</tr>
+<tr>
+<td>Ctrl+Shift+P</td>
+<td>保存当前页面截图</td>
+</tr>
+</tbody>
+</table>
+<h3 id="21">2.1 没有硬件时怎么用</h3>
+<p>点击工具栏“虚拟设备”，可以启动八种由软件模拟的下位机。虚拟设备走与真实串口相同的解析、显示和控制流程，界面会一直显示黄色的“模拟数据”标记，导出的文件和报告也带有标注。</p>
+<table>
+<thead>
+<tr>
+<th>虚拟设备</th>
+<th>数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回环测试</td>
+<td>原样返回收到的字节</td>
+</tr>
+<tr>
+<td>四通道波形</td>
+<td>CSV 文本，500 Hz</td>
+</tr>
+<tr>
+<td>高速四通道 ADC</td>
+<td>二进制帧，10 kSa/s × 4</td>
+</tr>
+<tr>
+<td>温湿度节点</td>
+<td>JSON，每秒 5 条</td>
+</tr>
+<tr>
+<td>HX711 电子秤</td>
+<td>10 Hz 码值，<code>LOAD=克</code> 模拟放砝码</td>
+</tr>
+<tr>
+<td>直流电机 PID 控制器</td>
+<td>50 Hz，可调参和启停</td>
+</tr>
+<tr>
+<td>智能小车</td>
+<td>20 Hz 轮速、距离、航向、电压</td>
+</tr>
+<tr>
+<td>八通道 ADC</td>
+<td>文本，50 Hz</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3">3 串口调试助手</h2>
+<p><img alt="串口调试助手" src="img/serial.png" /></p>
+<ol>
+<li>在右侧选择端口、波特率和数据格式，点击“打开”。勾选“断线自动重连”后，拔插设备会自动恢复连接。</li>
+<li>点击标签栏右侧的“+”可以同时打开多个串口。</li>
+<li>接收区支持 HEX 显示、时间戳、搜索和按行过滤（可用正则），也可以边接收边保存到文件。</li>
+<li>发送区提供单条、定时、指令列表循环、快捷按钮和文件发送。HEX 发送写法如 <code>AA 55 01</code>。“附加校验”可自动追加校验字节。</li>
+</ol>
+<h3 id="31">3.1 数据解析</h3>
+<p>打开“数据解析”页，选择与下位机一致的格式，解析出的变量会出现在“解析变量”中，并可用于示波器、上位机和标定。</p>
+<table>
+<thead>
+<tr>
+<th>格式</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSV</td>
+<td><code>1.23,4.56,7.89</code>，以 <code>#</code> 开头的行按注释忽略</td>
+</tr>
+<tr>
+<td>名称:数值</td>
+<td><code>temp:25.3,humi:60</code></td>
+</tr>
+<tr>
+<td>JSON</td>
+<td><code>{"temp":25.3,"acc":[1,2,3]}</code>，数组展开为 acc1、acc2、acc3</td>
+</tr>
+<tr>
+<td>固定长度</td>
+<td>没有帧头，只适合可靠链路</td>
+</tr>
+<tr>
+<td>帧头 + 长度 + 校验</td>
+<td><code>AA 55 | 长度 | 载荷 | CRC</code>，校验失败的帧丢弃并计数</td>
+</tr>
+<tr>
+<td>分隔符</td>
+<td>用固定字节序列分隔各帧</td>
+</tr>
+</tbody>
+</table>
+<p>DMA 批量上传时，勾选“载荷含多条记录”，一帧内的多组采样会依次展开。</p>
+<h2 id="4">4 虚拟示波器</h2>
+<p><img alt="虚拟示波器" src="img/scope.png" /></p>
+<h3 id="41">4.1 数据来源</h3>
+<ul>
+<li><strong>模拟信号</strong>：软件生成，用于学习和演示。</li>
+<li><strong>设备变量</strong>：来自已连接的串口、TCP 或 UDP，最多 16 个通道。</li>
+<li><strong>文件</strong>：CSV、Excel、WAV、NumPy、MATLAB 采样文件，可以回放。</li>
+</ul>
+<p><strong>请正确填写“ADC 采样率”。</strong> 它是下位机定时器或 ADC 的实际采样率，不是波特率，决定时间轴和所有频率测量。不知道采样率时，勾选“采样率未知”，此时频率、周期等时间类测量显示为“—”。</p>
+<p>状态栏显示三种互相独立的速率：ADC 采样率、实际到达速率、界面刷新率。刷新率只影响观感，不代表采样能力。</p>
+<h3 id="42">4.2 操作</h3>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缩放时基</td>
+<td>鼠标滚轮</td>
+</tr>
+<tr>
+<td>改变垂直档位</td>
+<td>Ctrl + 滚轮（当前通道）</td>
+</tr>
+<tr>
+<td>改变水平位置</td>
+<td>拖动波形，双击回到触发点</td>
+</tr>
+<tr>
+<td>移动通道零点</td>
+<td>拖动左侧通道标记</td>
+</tr>
+<tr>
+<td>设置触发电平</td>
+<td>拖动右侧 T 标记</td>
+</tr>
+<tr>
+<td>单次触发 / 自动设置 / 游标</td>
+<td>S / A / C</td>
+</tr>
+<tr>
+<td>波形全屏</td>
+<td>工具栏全屏按钮，Esc 退出</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>触发方式有自动、正常、单次和滚动，可以调整预触发位置。</li>
+<li>“按 ADC 换算…”根据 ADC 位数、参考电压和分压比计算比例，把码值显示为电压。</li>
+<li>“历史波形”可以回看之前触发到的波形。“存为参考”用于前后对比。</li>
+<li>导出支持 CSV、NPZ、MATLAB 数据以及 PNG、SVG 图片。</li>
+</ul>
+<h3 id="43">4.3 测量可靠性</h3>
+<p>测量条件不满足时显示“—”，鼠标悬停或表格下方会说明原因，不会给出猜测值。</p>
+<table>
+<thead>
+<tr>
+<th>测量</th>
+<th>需要满足的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>频率、周期</td>
+<td>至少 2 个完整周期，周期离散小于 15%，每周期不少于 5 点</td>
+</tr>
+<tr>
+<td>占空比</td>
+<td>每周期不少于 20 点</td>
+</tr>
+<tr>
+<td>上升、下降时间</td>
+<td>10%～90% 的沿上至少有 2 个采样点</td>
+</tr>
+<tr>
+<td>相位差</td>
+<td>两通道频率一致（±1%）且都可靠</td>
+</tr>
+</tbody>
+</table>
+<p>信号频率超过采样率的一半会发生混叠，屏幕上看到的是假频率。普通串口的数据率有限，115200 波特率大约只能传输每秒几百组多通道文本；更高的采样率请使用二进制帧和更高波特率，参考 <code>firmware/adc_scope</code>。</p>
+<h2 id="5-fft">5 FFT 频谱分析仪</h2>
+<p><img alt="频谱分析仪" src="img/spectrum.png" /></p>
+<ul>
+<li>与示波器共享采集数据，也可以打开文件单独分析。</li>
+<li>窗函数的幅值误差已按相干增益修正。单频测量幅值推荐平顶窗，一般分析推荐 Hann 窗。</li>
+<li>顶部给出基波、THD、SNR、SINAD、SFDR。“谐波表”列出各次谐波。</li>
+<li>“时频分析”显示频率随时间的变化，适合扫频和突发信号。</li>
+<li>频率分辨率 = 采样率 ÷ 点数。补零只让曲线更平滑，不提高分辨率。</li>
+</ul>
+<p>练习：打开 <code>examples/1-示波器与频谱/含谐波正弦_THD理论值5.csv</code>，THD 应约为 5.0%。</p>
+<h2 id="6">6 信号发生器</h2>
+<p><img alt="信号发生器" src="img/siggen.png" /></p>
+<ul>
+<li>支持正弦、方波、三角、锯齿、PWM、脉冲、扫频、多频叠加、噪声和自定义表达式，例如 <code>sin(2*pi*f*t)*exp(-200*t)</code>。</li>
+<li><strong>默认是软件输出，电脑不会产生物理信号。</strong>“送到示波器”用于观察和分析。</li>
+<li>“代码与硬件输出”页可生成 STM32 DAC + DMA 代码，或把波形表下发到运行 <code>firmware/dac_wave</code> 的开发板。下发需要选择真实设备并确认，请先核对电压范围和负载。</li>
+</ul>
+<h2 id="7">7 逻辑分析仪</h2>
+<p><img alt="逻辑分析仪" src="img/logic.png" /></p>
+<ul>
+<li>打开 CSV、VCD、sigrok（.sr）或二进制采样文件，或把示波器通道按阈值转换为逻辑电平。</li>
+<li>支持 UART、SPI、I²C、CAN、PWM 解码，结果标在波形下方并列表显示，可以筛选和导出。</li>
+<li>“CAN 记录文件”可以查看 candump、ASC 和 CSV 格式的总线记录。</li>
+</ul>
+<p>本软件不会把普通串口当作高速逻辑分析仪。采集高速信号需要专用硬件，再把采样文件导入分析。采样率建议不低于信号波特率的 4 倍，最好 10 倍以上。</p>
+<h2 id="8-modbus">8 网络调试助手与 Modbus 调试</h2>
+<ul>
+<li><strong>网络调试助手</strong>：TCP 客户端、TCP 服务器、UDP，收发和解析功能与串口助手相同。首次监听端口时 Windows 防火墙可能询问，按需允许。</li>
+<li><strong>Modbus 调试</strong>：主站支持 RTU、TCP 和 RTU over TCP。选择数据区、起始地址和数量后点击“读取”，双击“数值”列可以写入。地址列同时给出协议地址（从 0 开始）和 PLC 地址（如 40001）。</li>
+<li>“从站模拟”可以在没有设备时自测。下方“报文”显示原始收发内容。</li>
+</ul>
+<p>写寄存器可能让设备动作，请先确认寄存器含义。</p>
+<h2 id="9">9 可视化上位机</h2>
+<p><img alt="可视化上位机" src="img/hmi.png" /></p>
+<ol>
+<li>从左侧把控件拖到画布，在右侧设置标题、绑定变量、单位、比例和报警范围。</li>
+<li>按钮、开关、滑动条、旋钮和数值输入可以发送命令，<code>{v}</code> 代表当前数值，例如 <code>SP={v}</code>。</li>
+<li>选择设备后点击“运行”。数据中断 3 秒后显示“—”，不会停留在旧数值上。</li>
+<li>连接真实设备时，默认不发送任何控制命令。确认现场安全后勾选“允许控制真机”。</li>
+<li>工程保存为 <code>.eshmi</code> 文件。“工程”菜单中有六个内置案例：电子秤、温湿度、直流电机、智能小车、PID 调参、多通道 ADC。</li>
+</ol>
+<p>编辑快捷键：Ctrl+C / Ctrl+V 复制粘贴，Ctrl+D 就地复制，Ctrl+Z / Ctrl+Y 撤销重做，方向键微调。</p>
+<h2 id="10-pid">10 PID 调参助手</h2>
+<p><img alt="PID 调参助手" src="img/pid.png" /></p>
+<h3 id="101">10.1 仿真</h3>
+<p>选择被控对象，修改 Kp、Ki、Kd，曲线立即更新。点击“加入对比”保存当前结果，可以多组叠加比较。“按模型自动寻优”的结果只对该仿真模型有效，用于真实设备前需要重新整定。</p>
+<h3 id="102">10.2 联机调参</h3>
+<ol>
+<li>下位机运行 <code>firmware/motor_pid</code>，或启动虚拟电机。</li>
+<li>在“联机”页选择设备，设置输出限幅、测量值范围和超时时间。</li>
+<li>真实设备需要勾选“启用真实设备控制”。启动时先下发限幅，再下发参数，最后启动。</li>
+<li>以下任一情况会自动停机：数据超时、测量值越界、输出超过限幅。软件每 300 ms 发送一次心跳，下位机 1 秒收不到就自行停机。</li>
+</ol>
+<p>软件保护不能代替急停开关和硬件限流。首次闭环请空载并限制电源电流，确认电机方向与编码器极性一致。</p>
+<h2 id="11_1">11 传感器标定</h2>
+<p><img alt="传感器标定" src="img/calib.png" /></p>
+<ol>
+<li>填写或导入标定点和读数。支持手动输入、从 Excel 粘贴、导入 Excel/CSV、串口采集。</li>
+<li>串口采集时，施加标准量并等待稳定，点击“采集到当前格”。软件会剔除异常值，读数不稳定时会提示。</li>
+<li>选择拟合方法：最小二乘直线、端点直线或多项式。</li>
+<li>“结果”列出灵敏度、非线性误差、迟滞误差、重复性误差和 R² 等。“定义与计算过程”给出每一项的公式和代入数值。</li>
+<li>“标定系数”生成 C 语言换算函数，或直接用于电子秤。</li>
+</ol>
+<p>不同教材和标准对满量程、迟滞和重复性的定义不同，可以在“误差定义”中选择。提交实验报告前请按课程要求核对。</p>
+<ul>
+<li>没有反行程数据时，不给出迟滞误差。</li>
+<li>每点只有一次读数时，不给出重复性误差。</li>
+<li>黄色读数来自模拟设备。只要含有模拟读数，结果和报告都会标注。</li>
+</ul>
+<h2 id="12-hx711">12 HX711 电子秤</h2>
+<p>接线：HX711 的 SCK 接 PA0，DT 接 PA1，串口 USART1（PA9、PA10），波特率 115200。固件见 <code>firmware/hx711_scale</code>。</p>
+<ol>
+<li>选择设备，码值变量选择 <code>raw</code>。</li>
+<li>预热 5 分钟以上，清空秤盘，点击“零点校准”。</li>
+<li>放上已知质量的砝码，稳定后点击“砝码标定”。</li>
+<li>“把系数写入设备”将系数保存到单片机 Flash，断电后不丢失。写入后请等 1 秒再断电。</li>
+<li>“去皮”以当前重量为零点。勾选“记录到数据库”后可以在“历史记录”中查看和导出。</li>
+</ol>
+<p>未标定时不显示重量。超过量程时显示超载，不显示数值。</p>
+<h2 id="13_1">13 实验报告</h2>
+<p><img alt="实验报告" src="img/report.png" /></p>
+<ol>
+<li>填写报告信息。</li>
+<li>点击“插入结果”，把标定、示波器、频谱、PID、电子秤或电路计算器的当前结果写入对应章节。</li>
+<li>补充实验目的、设备和结论，可以添加段落、公式、表格和图片。</li>
+<li>导出 Word、PDF、Excel、CSV 或单独的图片。Word 中的公式可以继续编辑。</li>
+</ol>
+<p>软件不会编造数据或结论。没有内容的章节导出时显示“请填写”。含模拟数据的报告会自动标注。</p>
+<h2 id="14">14 电路计算器</h2>
+<p><img alt="电路计算器" src="img/calc.png" /></p>
+<p>共 36 种计算，分为基础电路、模拟电子、电力电子、嵌入式和 PCB。每种计算都给出电路图、公式、代入过程和曲线。输入支持工程单位，例如 <code>4.7k</code>、<code>100n</code>、<code>2.2M</code>。</p>
+<p>右侧“适用条件与注意事项”说明了公式的假设，实际设计请留出余量并查阅器件手册。</p>
+<h2 id="15">15 辅助工具箱</h2>
+<p><img alt="辅助工具箱" src="img/tools.png" /></p>
+<p>包括进制转换与位视图、IEEE 754 浮点数、ASCII 与编码、字节序、CRC、单位换算、科学计算器、元件参数查询和颜色转换。CRC 工具可以生成对应的 C 代码。</p>
+<h2 id="16-stm32">16 STM32 例程</h2>
+<p><code>firmware/</code> 中有四个 HAL 库例程，使用方法见 <code>firmware/README.md</code>。</p>
+<table>
+<thead>
+<tr>
+<th>例程</th>
+<th>芯片</th>
+<th>对应页面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hx711_scale</td>
+<td>STM32F103C8T6</td>
+<td>HX711 电子秤、传感器标定</td>
+</tr>
+<tr>
+<td>motor_pid</td>
+<td>STM32F103C8T6</td>
+<td>PID 调参助手、可视化上位机</td>
+</tr>
+<tr>
+<td>adc_scope</td>
+<td>STM32F103C8T6</td>
+<td>虚拟示波器</td>
+</tr>
+<tr>
+<td>dac_wave</td>
+<td>STM32F103RCT6</td>
+<td>信号发生器</td>
+</tr>
+</tbody>
+</table>
+<p>命令协议：每行一条 <code>名称=数值</code> 或 <code>命令</code>，以换行结束。单片机回复 <code># OK 原命令</code> 或 <code># ERR 原命令</code>。</p>
+<p>这些例程已用 ST 官方 HAL 库编译通过，并做过电脑端仿真测试，没有在真实芯片上运行过，首次使用请先空载测试。</p>
+<h2 id="17">17 常见问题</h2>
+<p><strong>找不到串口。</strong> 在设备管理器中确认驱动正常（CH340、CP210x、FT232 等），再点击端口旁的刷新。</p>
+<p><strong>提示拒绝访问。</strong> 端口被其他串口软件占用，关闭后重试。</p>
+<p><strong>收到乱码。</strong> 检查波特率。中文乱码时切换 UTF-8 或 GBK。</p>
+<p><strong>有数据但示波器没有波形。</strong> 先在“解析变量”中确认能看到变量，再在示波器中点击“刷新变量”并勾选。</p>
+<p><strong>频率显示不正确。</strong> 检查“ADC 采样率”是否等于下位机的实际采样率，以及是否发生混叠。</p>
+<p><strong>界面卡顿。</strong> 减少通道数或存储深度，关闭不用的页面。</p>
+<p><strong>无法启动。</strong> 查看 <code>%APPDATA%\ElectronStudio\logs\electronstudio.log</code>。提示缺少组件时重新运行 <code>安装.bat</code>；提示缺少 DLL 时安装 Microsoft Visual C++ 运行库。</p>
+<h2 id="18">18 使用边界</h2>
+<ul>
+<li>本软件用于教学、调试和工程辅助，不是经过计量检定的仪器。</li>
+<li>测量准确度取决于前端电路、ADC 和标定，不要用于安全保护、医疗或贸易结算。</li>
+<li>不要把超出允许范围的电压接到单片机引脚，测量市电必须使用隔离探头或隔离采样电路。</li>
+</ul></main></body></html>

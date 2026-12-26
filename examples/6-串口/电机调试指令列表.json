@@ -1,0 +1,44 @@
+[
+  {
+    "on": true,
+    "text": "LIM=60",
+    "hex": false,
+    "delay": 200,
+    "name": "输出限幅 60%"
+  },
+  {
+    "on": true,
+    "text": "KP=0.05",
+    "hex": false,
+    "delay": 100,
+    "name": "比例"
+  },
+  {
+    "on": true,
+    "text": "KI=0.2",
+    "hex": false,
+    "delay": 100,
+    "name": "积分"
+  },
+  {
+    "on": true,
+    "text": "SP=1000",
+    "hex": false,
+    "delay": 100,
+    "name": "目标转速"
+  },
+  {
+    "on": false,
+    "text": "RUN=1",
+    "hex": false,
+    "delay": 100,
+    "name": "启动，默认不勾选"
+  },
+  {
+    "on": true,
+    "text": "STOP",
+    "hex": false,
+    "delay": 100,
+    "name": "停止"
+  }
+]

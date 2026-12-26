@@ -1,0 +1,264 @@
+{
+  "format": "ElectronStudio-HMI",
+  "version": 1,
+  "name": "智能小车监控",
+  "note": "串口上报 left、right、dist、yaw、bat。方向按钮为点动：按下运动，松开停止。未连接硬件时可选择对应的虚拟设备运行，画面会标注“模拟”。",
+  "width": 1100,
+  "height": 640,
+  "device": "car",
+  "eol": "\n",
+  "items": [
+    {
+      "type": "text",
+      "x": 24,
+      "y": 14,
+      "w": 600,
+      "h": 36,
+      "props": {
+        "text": "智能小车监控",
+        "size": 18,
+        "bold": true,
+        "align": "left",
+        "color": ""
+      }
+    },
+    {
+      "type": "gauge",
+      "x": 24,
+      "y": 64,
+      "w": 200,
+      "h": 200,
+      "props": {
+        "title": "左轮",
+        "var": "left",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "cm/s",
+        "dec": 1,
+        "lo": -100,
+        "hi": 100,
+        "color": "#3d8bf2",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "gauge",
+      "x": 240,
+      "y": 64,
+      "w": 200,
+      "h": 200,
+      "props": {
+        "title": "右轮",
+        "var": "right",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "cm/s",
+        "dec": 1,
+        "lo": -100,
+        "hi": 100,
+        "color": "#3fb768",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "gauge",
+      "x": 456,
+      "y": 64,
+      "w": 200,
+      "h": 200,
+      "props": {
+        "title": "航向",
+        "var": "yaw",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "°",
+        "dec": 0,
+        "lo": 0,
+        "hi": 360,
+        "color": "#c58af9",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 24,
+      "y": 284,
+      "w": 310,
+      "h": 76,
+      "props": {
+        "title": "前方距离",
+        "var": "dist",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "cm",
+        "dec": 1,
+        "lo": 0,
+        "hi": 200,
+        "color": "#22d3ee",
+        "alarm": true,
+        "alo": 30,
+        "ahi": 400
+      }
+    },
+    {
+      "type": "bar",
+      "x": 346,
+      "y": 284,
+      "w": 310,
+      "h": 76,
+      "props": {
+        "title": "电池电压",
+        "var": "bat",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 6,
+        "hi": 8.4,
+        "color": "#3fb768",
+        "alarm": true,
+        "alo": 6.8,
+        "ahi": 9
+      }
+    },
+    {
+      "type": "led",
+      "x": 680,
+      "y": 270,
+      "w": 100,
+      "h": 90,
+      "props": {
+        "title": "障碍物",
+        "var": "dist",
+        "op": "<",
+        "th": 30,
+        "color": "#e5605a",
+        "blink": true
+      }
+    },
+    {
+      "type": "button",
+      "x": 840,
+      "y": 70,
+      "w": 100,
+      "h": 60,
+      "props": {
+        "title": "前进",
+        "cmd": "SPEED=60",
+        "rel": "STOP",
+        "confirm": false,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "button",
+      "x": 730,
+      "y": 138,
+      "w": 100,
+      "h": 60,
+      "props": {
+        "title": "左转",
+        "cmd": "TURN=20",
+        "rel": "STOP",
+        "confirm": false,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "button",
+      "x": 840,
+      "y": 138,
+      "w": 100,
+      "h": 60,
+      "props": {
+        "title": "停止",
+        "cmd": "STOP",
+        "rel": "",
+        "confirm": false,
+        "color": "#e5605a"
+      }
+    },
+    {
+      "type": "button",
+      "x": 950,
+      "y": 138,
+      "w": 100,
+      "h": 60,
+      "props": {
+        "title": "右转",
+        "cmd": "TURN=-20",
+        "rel": "STOP",
+        "confirm": false,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "button",
+      "x": 840,
+      "y": 206,
+      "w": 100,
+      "h": 60,
+      "props": {
+        "title": "后退",
+        "cmd": "SPEED=-60",
+        "rel": "STOP",
+        "confirm": false,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "slider",
+      "x": 800,
+      "y": 280,
+      "w": 270,
+      "h": 80,
+      "props": {
+        "title": "巡航速度",
+        "lo": -100,
+        "hi": 100,
+        "cmd": "SPEED={v:.0f}",
+        "step": 5,
+        "live": false,
+        "unit": "cm/s",
+        "dec": 0,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "line",
+      "x": 24,
+      "y": 380,
+      "w": 520,
+      "h": 240,
+      "props": {
+        "title": "轮速 (cm/s)",
+        "vars": "left, right",
+        "span": 20,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    },
+    {
+      "type": "line",
+      "x": 556,
+      "y": 380,
+      "w": 520,
+      "h": 240,
+      "props": {
+        "title": "距离 (cm)",
+        "vars": "dist",
+        "span": 20,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    }
+  ]
+}

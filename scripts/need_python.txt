@@ -1,0 +1,7 @@
+
+  没有找到 Python 3.10 或更高版本（64 位）。
+
+  1. 打开 https://www.python.org/downloads/ 下载 Windows installer (64-bit)
+  2. 安装时勾选 “Add python.exe to PATH”
+  3. 安装完成后重新双击 安装.bat
+

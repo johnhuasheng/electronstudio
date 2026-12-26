@@ -1,0 +1,373 @@
+{
+  "format": "ElectronStudio-HMI",
+  "version": 1,
+  "name": "多通道 ADC 采集",
+  "note": "串口上报 8 路电压 adc0–adc7（V）。高速波形请使用虚拟示波器。未连接硬件时可选择对应的虚拟设备运行，画面会标注“模拟”。",
+  "width": 1100,
+  "height": 640,
+  "device": "adc8",
+  "eol": "\n",
+  "items": [
+    {
+      "type": "text",
+      "x": 24,
+      "y": 14,
+      "w": 600,
+      "h": 36,
+      "props": {
+        "text": "多通道 ADC 采集",
+        "size": 18,
+        "bold": true,
+        "align": "left",
+        "color": ""
+      }
+    },
+    {
+      "type": "num",
+      "x": 24,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 0",
+        "var": "adc0",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#f5d90a",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 156,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 1",
+        "var": "adc1",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#22d3ee",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 288,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 2",
+        "var": "adc2",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#5be37d",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 420,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 3",
+        "var": "adc3",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#c58af9",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 552,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 4",
+        "var": "adc4",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#ff9f43",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 684,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 5",
+        "var": "adc5",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#ff6b81",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 816,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 6",
+        "var": "adc6",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#7aa2ff",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "num",
+      "x": 948,
+      "y": 64,
+      "w": 126,
+      "h": 80,
+      "props": {
+        "title": "通道 7",
+        "var": "adc7",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 3,
+        "color": "#b8e04a",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 24,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc0",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#f5d90a",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 156,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc1",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#22d3ee",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 288,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc2",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#5be37d",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 420,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc3",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#c58af9",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 552,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc4",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#ff9f43",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 684,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc5",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#ff6b81",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 816,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc6",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#7aa2ff",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "bar",
+      "x": 948,
+      "y": 152,
+      "w": 126,
+      "h": 56,
+      "props": {
+        "title": "",
+        "var": "adc7",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "V",
+        "dec": 2,
+        "lo": 0,
+        "hi": 3.3,
+        "color": "#b8e04a",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "wave",
+      "x": 24,
+      "y": 222,
+      "w": 690,
+      "h": 398,
+      "props": {
+        "title": "波形（最近 300 点）",
+        "vars": "adc0,adc1,adc2,adc3",
+        "n": 300,
+        "auto": false,
+        "lo": 0,
+        "hi": 3.3
+      }
+    },
+    {
+      "type": "table",
+      "x": 730,
+      "y": 222,
+      "w": 346,
+      "h": 398,
+      "props": {
+        "title": "统计",
+        "vars": "",
+        "dec": 3
+      }
+    }
+  ]
+}

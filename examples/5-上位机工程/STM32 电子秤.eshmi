@@ -1,0 +1,242 @@
+{
+  "format": "ElectronStudio-HMI",
+  "version": 1,
+  "name": "STM32 电子秤",
+  "note": "串口上报 raw、net 原始码。换算系数 k 来自传感器标定，更换传感器后请重新标定。未连接硬件时可选择对应的虚拟设备运行，画面会标注“模拟”。",
+  "width": 1100,
+  "height": 640,
+  "device": "hx711",
+  "eol": "\n",
+  "items": [
+    {
+      "type": "text",
+      "x": 24,
+      "y": 14,
+      "w": 600,
+      "h": 36,
+      "props": {
+        "text": "STM32 电子秤",
+        "size": 18,
+        "bold": true,
+        "align": "left",
+        "color": ""
+      }
+    },
+    {
+      "type": "num",
+      "x": 24,
+      "y": 64,
+      "w": 520,
+      "h": 190,
+      "props": {
+        "title": "净重",
+        "var": "net",
+        "k": 0.002380952380952381,
+        "b": 0.0,
+        "unit": "g",
+        "dec": 1,
+        "color": "#3d8bf2",
+        "alarm": true,
+        "alo": -50,
+        "ahi": 5000
+      }
+    },
+    {
+      "type": "gauge",
+      "x": 570,
+      "y": 60,
+      "w": 250,
+      "h": 250,
+      "props": {
+        "title": "量程占用",
+        "var": "net",
+        "k": 4.761904761904762e-05,
+        "b": 0.0,
+        "unit": "%",
+        "dec": 1,
+        "lo": 0,
+        "hi": 100,
+        "color": "#3d8bf2",
+        "alarm": true,
+        "alo": -5,
+        "ahi": 95
+      }
+    },
+    {
+      "type": "num",
+      "x": 24,
+      "y": 270,
+      "w": 250,
+      "h": 80,
+      "props": {
+        "title": "原始码值",
+        "var": "raw",
+        "k": 1.0,
+        "b": 0.0,
+        "unit": "",
+        "dec": 0,
+        "color": "#c58af9",
+        "alarm": false,
+        "alo": 0.0,
+        "ahi": 100.0
+      }
+    },
+    {
+      "type": "led",
+      "x": 300,
+      "y": 265,
+      "w": 100,
+      "h": 90,
+      "props": {
+        "title": "有载荷",
+        "var": "net",
+        "op": ">",
+        "th": 4200,
+        "color": "#3fb768",
+        "blink": false
+      }
+    },
+    {
+      "type": "led",
+      "x": 430,
+      "y": 265,
+      "w": 100,
+      "h": 90,
+      "props": {
+        "title": "超载",
+        "var": "net",
+        "op": ">",
+        "th": 2100000,
+        "color": "#e5605a",
+        "blink": true
+      }
+    },
+    {
+      "type": "button",
+      "x": 850,
+      "y": 80,
+      "w": 210,
+      "h": 60,
+      "props": {
+        "title": "去皮",
+        "cmd": "TARE",
+        "rel": "",
+        "confirm": false,
+        "color": "#3d8bf2"
+      }
+    },
+    {
+      "type": "text",
+      "x": 850,
+      "y": 160,
+      "w": 230,
+      "h": 28,
+      "props": {
+        "text": "以下按钮仅用于虚拟设备",
+        "size": 10,
+        "bold": false,
+        "align": "left",
+        "color": "#e0a43a"
+      }
+    },
+    {
+      "type": "button",
+      "x": 850,
+      "y": 192,
+      "w": 102,
+      "h": 44,
+      "props": {
+        "title": "取下砝码",
+        "cmd": "LOAD=0",
+        "rel": "",
+        "confirm": false,
+        "color": "#5b6675"
+      }
+    },
+    {
+      "type": "button",
+      "x": 958,
+      "y": 192,
+      "w": 102,
+      "h": 44,
+      "props": {
+        "title": "放 100 g",
+        "cmd": "LOAD=100",
+        "rel": "",
+        "confirm": false,
+        "color": "#5b6675"
+      }
+    },
+    {
+      "type": "button",
+      "x": 850,
+      "y": 244,
+      "w": 102,
+      "h": 44,
+      "props": {
+        "title": "放 500 g",
+        "cmd": "LOAD=500",
+        "rel": "",
+        "confirm": false,
+        "color": "#5b6675"
+      }
+    },
+    {
+      "type": "button",
+      "x": 958,
+      "y": 244,
+      "w": 102,
+      "h": 44,
+      "props": {
+        "title": "放 1000 g",
+        "cmd": "LOAD=1000",
+        "rel": "",
+        "confirm": false,
+        "color": "#5b6675"
+      }
+    },
+    {
+      "type": "button",
+      "x": 850,
+      "y": 296,
+      "w": 102,
+      "h": 44,
+      "props": {
+        "title": "放 2000 g",
+        "cmd": "LOAD=2000",
+        "rel": "",
+        "confirm": false,
+        "color": "#5b6675"
+      }
+    },
+    {
+      "type": "button",
+      "x": 958,
+      "y": 296,
+      "w": 102,
+      "h": 44,
+      "props": {
+        "title": "放 5000 g",
+        "cmd": "LOAD=5000",
+        "rel": "",
+        "confirm": false,
+        "color": "#5b6675"
+      }
+    },
+    {
+      "type": "line",
+      "x": 24,
+      "y": 370,
+      "w": 1050,
+      "h": 250,
+      "props": {
+        "title": "原始码值变化（去皮后）",
+        "vars": "net",
+        "span": 60,
+        "auto": true,
+        "lo": 0.0,
+        "hi": 100.0
+      }
+    }
+  ]
+}
