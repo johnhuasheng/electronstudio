@@ -1,3 +1,23 @@
+# ElectronStudio 电子工具箱
+
+把串口调试、虚拟示波器、信号发生、频谱分析和传感器标定放进同一个 Windows 实验工作台。
+
+[手机与电脑浏览](https://johnhuasheng.github.io/project-gallery/electronstudio/) · [作品目录](https://johnhuasheng.github.io/project-gallery/)
+
+## 从这里开始
+
+- [界面预览](https://github.com/johnhuasheng/electronstudio/tree/main/docs/img)
+- [示例项目](https://github.com/johnhuasheng/electronstudio/tree/main/examples)
+- [配套固件](https://github.com/johnhuasheng/electronstudio/tree/main/firmware)
+
+手机可阅读说明并查看项目资料。完整功能需要在电脑上安装依赖或连接相应设备。
+
+[MIT 许可](./LICENSE) · MIT 仅适用于 johnhuasheng 有权许可的原创程序代码。第三方代码、教程与示例、课程文档、数据、模型、硬件设计、字体和影音图片均保留各自权利及原许可。
+
+---
+
+## 原项目文档
+
 # ElectronStudio · 电子工程综合开发平台
 
 面向电子工程师与高校实验室的 Windows 桌面工具箱：串口调试、虚拟示波器、频谱分析、信号发生、逻辑分析、
