@@ -1,4 +1,4 @@
-# ElectronStudio 电子工具箱
+# 电子工具箱 · ElectronStudio
 
 把串口调试、虚拟示波器、信号发生、频谱分析和传感器标定放进同一个 Windows 实验工作台。
 
